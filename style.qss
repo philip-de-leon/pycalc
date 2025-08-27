@@ -1,0 +1,26 @@
+QPushButton {
+    border-radius: 5px;
+    border: 1px solid #000000;
+    margin: 5, 5, 5, 5;
+    height: 50px;
+    min-width: 75px;
+    max-width: 150px;
+    background-color: #7d7d7d;
+    color: #000000;
+}
+
+QPushButton:pressed {
+    background-color: #6d6d6d;
+}
+
+#opr-button {
+    background-color: #cccccc;
+}
+
+#opr-button:pressed {
+    background-color: #bbbbbb;
+}
+
+QLineEdit {
+    height: 50px;
+}

@@ -1,84 +1,102 @@
 import sys
 
-from PySide6.QtWidgets import (
-    QApplication,
-    QMainWindow,
-    QLineEdit,
-    QLabel,
-    QVBoxLayout,
-    QWidget, QHBoxLayout, QPushButton, QGridLayout
-)
+from PySide6.QtWidgets import (QApplication, QMainWindow, QLineEdit, QVBoxLayout,
+                               QWidget, QHBoxLayout, QPushButton, QGridLayout)
+
+prev_calc = []
+
 
 class CalculatorWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+        self.setup_ui()
+        # self.connect_signals()
 
-        # Setting window details
+    def setup_ui(self):
         self.setWindowTitle("Calculator")
+        calc_input = QLineEdit()
+        calc_input.setFixedHeight(50)
+        # prev_calc_lyt = QVBoxLayout()
 
-        # Setting Layouts
-        layout1 = QVBoxLayout()
-        layout2 = QVBoxLayout()
-        prev_calc_layout = QVBoxLayout()
-        special_button_layout = QHBoxLayout()
-        layout4 = QGridLayout()
+        calculator_lyt = QVBoxLayout()
+        button_lyt = QHBoxLayout()
+        calculator_lyt.setSpacing(0)
+        calculator_lyt.setContentsMargins(0,0,0,0)
 
-        # test previous calc layouts
-        self.first_calculation = QLabel("First Calculation")
-        self.second_calculation = QLabel("Second Calculation")
-        self.third_calculation = QLabel("Third Calculation")
-        self.fourth_calculation = QLabel("Fourth Calculation")
-        prev_calc = [self.first_calculation, self.second_calculation, self.third_calculation, self.fourth_calculation]
-        for calc in reversed(prev_calc):
-            prev_calc_layout.addWidget(calc)
+        digit_button_lyt = QGridLayout()
+        digit_button_lyt.setSpacing(0)
+        digit_button_lyt.setContentsMargins(0, 0, 0, 0)
 
-        history_container = QWidget()
-        history_container.setLayout(prev_calc_layout)
+        special_button_lyt = QHBoxLayout()
+        special_button_lyt.setSpacing(0)
+        special_button_lyt.setContentsMargins(0, 0, 0, 0)
 
+        num_button_lyt = QVBoxLayout()
+        num_button_lyt.setSpacing(0)
+        num_button_lyt.setContentsMargins(0, 0, 0, 0)
 
+        opr_button_lyt = QVBoxLayout()
+        opr_button_lyt.setSpacing(0)
+        opr_button_lyt.setContentsMargins(0, 0, 0, 0)
 
-        # Initializing widgets
+        num_button_lyt.addLayout(digit_button_lyt)
+        num_button_lyt.addLayout(special_button_lyt)
+        button_lyt.addLayout(num_button_lyt)
+        button_lyt.addLayout(opr_button_lyt)
+        button_lyt.setSpacing(0)
 
-        self.output = QLabel()
-        self.input = QLineEdit()
-        self.input.textChanged.connect(self.output.setText)
-        layout2.addWidget(self.output)
-        layout2.addWidget(self.input)
+        button_lyt.setContentsMargins(0, 0, 0, 0)
 
-        io_container = QWidget()
-        io_container.setLayout(layout2)
+        prev_calc_lyt = QVBoxLayout()
+        prev_calc_lyt.setSpacing(0)
+        prev_calc_lyt.setContentsMargins(0, 0, 0, 0)
 
-        # Button widgets
+        input_display_lyt = QVBoxLayout()
+        input_display_lyt.addLayout(prev_calc_lyt)
+        input_display_lyt.addWidget(calc_input)
+        input_display_lyt.setSpacing(0)
+        input_display_lyt.setContentsMargins(0, 0, 0, 0)
+
+        # Create button widgets
+        special_buttons = ["0", ".", "ans"]
+        operator_buttons = ["+", "-", "*", "/"]
+
         i = 0
         for row in range(2, -1, -1):
             for col in range(0, 3):
                 i += 1
-                self.number_button = QPushButton(str(i))
-                layout4.addWidget(self.number_button, row, col)
+                number_button = QPushButton(str(i))
+                digit_button_lyt.addWidget(number_button, row, col)
 
-        special_buttons = ["0", ".", "ans"]
-        operator_buttons = ["+", "-", "*", "/"]
+        for _ in operator_buttons:
+            operator_button = QPushButton(str(_))
+            operator_button.setObjectName("opr-button")
+            opr_button_lyt.addWidget(operator_button)
 
         for _ in special_buttons:
-            self.special_button = QPushButton(str(_))
-            special_button_layout.addWidget(self.special_button)
+            special_button = QPushButton(str(_))
+            if str(_) == "ans":
+                special_button.setObjectName("opr-button")
+            special_button_lyt.addWidget(special_button)
 
-        special_buttons_container = QWidget()
-        special_buttons_container.setLayout(special_button_layout)
 
-        button_container = QWidget()
-        button_container.setLayout(layout4)
-        layout1.addWidget(history_container)
-        layout1.addWidget(io_container)
-        layout1.addWidget(button_container)
-        layout1.addWidget(special_buttons_container)
         calculator_container = QWidget()
-        calculator_container.setLayout(layout1)
+
+        calculator_lyt.addLayout(input_display_lyt)
+        calculator_lyt.addLayout(button_lyt)
+
+        calculator_container.setLayout(calculator_lyt)
 
         self.setCentralWidget(calculator_container)
 
 
+
 app = QApplication(sys.argv)
+
+# Load QSS from file
+with open("style.qss", "r") as f:
+    app.setStyleSheet(f.read())
+
 window = CalculatorWindow()
 window.show()
 app.exec()
